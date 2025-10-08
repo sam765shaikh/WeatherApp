@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real-Time Excel Logger</title>
+</head>
+<body>
+  <h1>Real-Time Data Logger</h1>
+  <button id="fetch">Fetch Data</button>
+  <button id="download">Download Excel</button>
+
+  <div id="result"></div>
+
+  <script>
+    document.getElementById("fetch").addEventListener("click", async () => {
+      const res = await fetch("/fetch-data");
+      const data = await res.json();
+      document.getElementById("result").innerHTML =
+        "✅ " + data.message + "<br>ID: " + data.entry.id + " | Value: " + data.entry.value;
+    });
+
+    document.getElementById("download").addEventListener("click", () => {
+      window.location.href = "/download";
+    });
+  </script>
+</body>
+</html>
